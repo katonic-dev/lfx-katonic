@@ -1,0 +1,37 @@
+[project]
+name = "lfx-katonic"
+version = "0.1.0"
+description = "Katonic AI agents as a Langflow Extension Bundle: send a message to an agent on your own Katonic platform."
+readme = "README.md"
+requires-python = ">=3.11,<3.16"
+license = { text = "Apache-2.0" }
+authors = [
+    { name = "Katonic AI", email = "hello@katonic.ai" },
+]
+keywords = ["langflow", "lfx", "extension", "bundle", "katonic", "ai-agents"]
+dependencies = [
+    "lfx>=1.12.0,<2.0.0",
+    "httpx>=0.24.0,<1.0.0",
+]
+
+[project.urls]
+Homepage = "https://www.katonic.ai"
+Repository = "https://github.com/katonic-dev/lfx-katonic"
+Issues = "https://github.com/katonic-dev/lfx-katonic/issues"
+
+[project.entry-points."langflow.extensions"]
+lfx-katonic = "lfx_katonic"
+
+[build-system]
+requires = ["hatchling==1.31.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lfx_katonic"]
+include = ["src/lfx_katonic/extension.json", "src/lfx_katonic/components/**/*.py"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/lfx_katonic", "README.md", "LICENSE", "pyproject.toml"]
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
