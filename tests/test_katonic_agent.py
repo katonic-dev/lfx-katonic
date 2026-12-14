@@ -16,7 +16,7 @@ from lfx_katonic.components.katonic.katonic_agent import (
     api_url,
 )
 
-AGENT = "2114d915-3b99-45a6-9d8f-c51801698a19"
+AGENT = "11111111-2222-4333-8444-555555555555"
 
 
 class FakeGraph:
